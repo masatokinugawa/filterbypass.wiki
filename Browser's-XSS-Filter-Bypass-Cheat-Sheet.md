@@ -27,7 +27,7 @@ https://vulnerabledoma.in/bypass/link?q=javascript:alert(1)
 <a href="javascript:alert(1)">Link</a>
 ```
 ### 2つ以上の注入ポイントがある場合
-(2つ以上で起こるかなりのケースを遮断できているようにみえるが、過去に報告されたケース( [#96616](https://bugs.chromium.org/p/chromium/issues/detail?id=96616) [#403636](https://bugs.chromium.org/p/chromium/issues/detail?id=403636) )でWontFixになっているように、カバーしない方針だったはずなので、遮断対象でない方に分類。)
+(2つ以上で起こるかなりのケースを遮断できているようにみえるが、過去に報告されたケース( [#96616](https://bugs.chromium.org/p/chromium/issues/detail?id=96616) [#403636](https://bugs.chromium.org/p/chromium/issues/detail?id=403636) )でWontFixになっていることから、遮断対象でない方に分類。)
 
 https://vulnerabledoma.in/bypass/text?type=2&q=%60-alert(1)%3C/script%3E%3Cscript%3E%60
 ```html
