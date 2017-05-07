@@ -3,17 +3,41 @@ XSS Auditor、XSSフィルターのバイパスについてまとめたページ
 掲載しているのは、一般的な状況でバイパスできるものです。ここに方法が載っていなくても、実際の場面で悪用できないと決まった訳ではありません。バイパスできるかどうかにかかわらず、必ず根本的なXSS対策を行うことをお勧めします。
 
 # 目次
-- [XSS Auditor](#XSS-Auditor)
+- [XSS Auditor](#xss-auditor)
   - [遮断対象でないもの](#遮断対象でないもの)
+    - [文字列リテラルで起こるXSS](#文字列リテラルで起こるxss)
+    - [URL単独で成立するXSS(入力値が直接aタグのhref部分に入る場合など)](#url単独で成立するxss入力値が直接aタグのhref部分に入る場合など)
+    - [2つ以上の注入ポイントがある場合](#2つ以上の注入ポイントがある場合)
+    - [文字列の操作がある場合](#文字列の操作がある場合)
+      - [削除される場合](#削除される場合)
+      - [置換される場合](#置換される場合)
+    - [リクエスト文字列をdocument.write()するもの以外のDOM based XSS](#リクエスト文字列をdocumentwriteするもの以外のdom-based-xss)
+    - [http(s):リンクの作成](#httpsリンクの作成)
+    - [外部にリクエストを送信できるタグ](#外部にリクエストを送信できるタグ)
+    - [任意のCSSの記述](#任意のcssの記述)
   - [バイパス](#バイパス)
+    - [&lt;object&gt;と&lt;param name=url/code&gt;の利用(Chromeのみ)](#objectとparam-nameurlcodeの利用chromeのみ)
+    - [SVGアニメーションのvalues属性の利用](#svgアニメーションのvalues属性の利用)
+    - [Flashと半端なbaseタグの利用(Safariのみ)](#flashと半端なbaseタグの利用safariのみ)
+    - [ISO-2022-JPのエスケープシーケンスの利用](#iso-2022-jpのエスケープシーケンスの利用)
+    - [リンクと半端なbaseタグの利用](#リンクと半端なbaseタグの利用)
+    - [同一ドメインのリソースの利用](#同一ドメインのリソースの利用)
+      - [パスにXSSがあるケース(Chromeのみ)](#パスにxssがあるケースchromeのみ)
+      - [ファイルのアップロード機能](#ファイルのアップロード機能)
+      - [Flashとflashvarsの利用](#flashとflashvarsの利用)
+      - [FlashのExternalInterface.objectIDとExternalInterface.call()の利用](#flashのexternalinterfaceobjectidとexternalinterfacecallの利用)
+      - [Angularの利用](#angularの利用)
+      - [Vue.jsの利用](#vuejsの利用)
+      - [jQueryの利用](#jqueryの利用)
+      - [underscore.jsの利用](#underscorejsの利用)
+      - [JSXTransformer/babel-standaloneなどのJSX変換スクリプトの利用](#jsxtransformerbabel-standaloneなどのjsx変換スクリプトの利用)
+    - [半端なformタグの利用(情報の取得のみ)](#半端なformタグの利用情報の取得のみ)
   - [過去のバイパス](#過去のバイパス)
 - [IE/EdgeのXSSフィルター](#ieedgeのxssフィルター)
   - [遮断対象でないもの](#遮断対象でないもの-1)
   - [バイパス](#バイパス-1)
   - [過去のバイパス](#過去のバイパス-1)
-
 # XSS Auditor
-
 ## 遮断対象でないもの
 初めから保護が提供されていない文脈では、特別な細工なしにスクリプトを実行できる。
 ### 文字列リテラルで起こるXSS
@@ -51,7 +75,7 @@ https://vulnerabledoma.in/bypass/text?type=7&q=%3Cscript%3E/%26/-alert(1)%3C/scr
 ↓
 <script>/&amp;/-alert(1)</script>
 ```
-### リクエスト文字列を `document.write()` するもの以外のDOM based XSS
+### リクエスト文字列を`document.write()`するもの以外のDOM based XSS
 https://vulnerabledoma.in/bypass/dom_innerhtml#%3Cimg%20src=x%20onerror=alert(1)%3E
 ```html
 <body>
@@ -101,7 +125,7 @@ https://vulnerabledoma.in/bypass/text?q=%3Clink%20rel=stylesheet%20href=//attack
 ```
 ## バイパス
 
-### &lt;object&gt; と &lt;param name=url/code&gt; の利用(Chromeのみ)
+### `<object>`と`<param name=url/code>`の利用(Chromeのみ)
 攻撃可能条件:
 1. 任意のタグが書けるXSSがある
 2. ターゲットの環境でFlashが利用できる
@@ -296,7 +320,7 @@ https://vulnerabledoma.in/bypass/text?q=%3Cscript%20src=%22/js/angular1.6.4.min.
 ```html
 <link rel=import href=angular.html><p ng-app>{{constructor.constructor('alert(1)')()}}
 ```
-#### Vue.js の利用
+#### Vue.jsの利用
 攻撃可能条件: 
 1. 任意のタグが書けるXSSがある
 2. 同じオリジン上に、Vue.jsをホストしているか、CORSに対応したCDNからロードしているページがある
