@@ -778,7 +778,7 @@ function go(){
 <button onclick=go()>go</button>
 ```
 
-### `<?PXML>`の利用
+### `<?PXML>`の利用(IEのみ)
 攻撃可能条件:
 1. 反射型のXSSがある
 2. 注入点までに3つ以上の`<`がでてこない
