@@ -51,7 +51,7 @@ XSS Auditor、XSSフィルターのバイパスについてまとめたページ
     - [Adobe Acrobat Readerプラグインの利用(IEのみ)](#adobe-acrobat-readerプラグインの利用ieのみ)
     - [XMLへのContent Sniffingの利用(IEのみ)](#xmlへのcontent-sniffingの利用ieのみ)
     - [UTF-7 BOMの利用(IEのみ)](#utf-7-bomの利用ieのみ)
-    - [&lt;?PXML&gt;の利用](#pxmlの利用)
+    - [&lt;?PXML&gt;の利用(IEのみ)](#pxmlの利用ieのみ)
     - [リファラの利用](#リファラの利用)
       - [同じドメイン(サブドメインも含む)内にあるリンク機能の利用](#同じドメインサブドメインも含む内にあるリンク機能の利用)
       - [任意のURLを指定できる箇所でのバイパス](#任意のurlを指定できる箇所でのバイパス)
