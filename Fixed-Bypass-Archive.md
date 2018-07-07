@@ -30,7 +30,7 @@ https://vulnerabledoma.in/bypass/text?q=%3Csvg%3E%3Canimate+xlink%3Ahref%3D%23x+
 Chrome 61で修正。
 
 攻撃可能条件:
-1. 任意のタグが書けるXSSがある
+1. 任意のタグを書けるXSSがある
 2. 直後に空白文字がある
 
 参考URL:
@@ -48,7 +48,7 @@ https://vulnerabledoma.in/bypass/text?type=4&q=%3Cscript%3Ealert(1)%3C/script
 Chrome 62で修正。
 
 攻撃可能条件:
-1. 任意のタグが書けるXSSがある
+1. 任意のタグを書けるXSSがある
 2. nullバイトが出力される
 3. 直前に空白文字がない
 
@@ -67,7 +67,7 @@ https://vulnerabledoma.in/bypass/text?q=%00%00%00%00%00%00%00%3Cscript%3Ealert(1
 Chrome 62で修正。
 
 攻撃可能条件:
-1. 任意のタグが書けるXSSがある
+1. 任意のタグを書けるXSSがある
 2. 後続に改行をはさまずscriptタグの閉じタグがある
 
 参考URL:
@@ -86,7 +86,7 @@ https://vulnerabledoma.in/bypass/text?type=9&q=%3Cscript%3Ealert(1)%0A--%3E
 Chrome 62で修正。
 
 攻撃可能条件:
-1. 任意のタグが書けるXSSがある
+1. 任意のタグを書けるXSSがある
 2. 秘密情報を含む既存のフォーム内容の送信先になれる位置に新たなformタグを置ける
 
 参考URL:
@@ -115,11 +115,11 @@ PoC:
 Chrome 64で修正。
 
 攻撃可能条件:
-1. 任意のタグが書けるXSSがある
+1. 任意のタグを書けるXSSがある
 2. ターゲットの環境でFlashが利用できる
 
 参考URL:
-* http://masatokinugawa.l0.cm/2016/12/xss12.html
+* https://masatokinugawa.l0.cm/2016/12/xss12.html
 
 PoC:
 
@@ -137,7 +137,7 @@ https://vulnerabledoma.in/bypass/text?q=%3Cobject%20allowscriptaccess=always%3E%
 Chrome 65で修正。
 
 攻撃可能条件:
-1. 任意のタグが書けるXSSがある
+1. 任意のタグを書けるXSSがある
 2. 直後に空白文字がある
 3. それ以降に`'"`がある
 
